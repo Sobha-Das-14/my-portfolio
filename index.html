@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobha Das | Frontend Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Global */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+    body { line-height:1.6; color:#333; scroll-behavior:smooth; background:#f5f5f5; }
+    a { text-decoration:none; color:inherit; }
+    img { max-width:100%; display:block; }
+
+    /* Header */
+    header { background:#0d1117; color:#fff; padding:20px 50px; position:fixed; width:100%; top:0; z-index:100; display:flex; justify-content:space-between; align-items:center; }
+    header nav a { margin-left:20px; color:#fff; font-weight:600; transition:0.3s; }
+    header nav a:hover { color:#1DB954; }
+
+    /* Hero */
+    .hero { display:flex; flex-direction:column; justify-content:center; align-items:center; height:90vh; text-align:center; padding:0 20px; background:linear-gradient(135deg,#1e1e1e,#121212); color:#fff; position:relative; overflow:hidden; }
+    .hero h1 { font-size:3rem; margin-bottom:20px; opacity:0; transform:translateY(20px); animation:fadeUp 1s forwards 0.2s; }
+    .hero p { font-size:1.2rem; max-width:600px; margin-bottom:30px; opacity:0; transform:translateY(20px); animation:fadeUp 1s forwards 0.5s; }
+    .hero a { background:#1DB954; color:#fff; padding:12px 25px; border-radius:5px; font-weight:600; transition:0.3s; opacity:0; transform:translateY(20px); animation:fadeUp 1s forwards 0.8s; }
+    .hero a:hover { background:#17a34a; }
+
+    /* Sections */
+    section { padding:100px 50px 50px; opacity:0; transform:translateY(30px); transition:0.6s; }
+    section.visible { opacity:1; transform:translateY(0); }
+    h2 { font-size:2rem; margin-bottom:20px; text-align:center; color:#0d1117; }
+    .container { max-width:1200px; margin:auto; }
+
+    /* About */
+    .about p { text-align:center; max-width:800px; margin:auto; font-size:1.1rem; }
+
+    /* Projects */
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:30px; margin-top:40px; }
+    .project-card { background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; }
+    .project-card:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+    .project-card h3 { margin-bottom:10px; color:#0d1117; }
+    .project-card p { font-size:0.95rem; margin-bottom:15px; }
+    .project-buttons a { margin-right:10px; background:#0d1117; color:#fff; padding:8px 15px; border-radius:5px; font-size:0.9rem; transition:0.3s; }
+    .project-buttons a:hover { background:#1DB954; }
+
+    /* Skills */
+    .skills-list { display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin-top:30px; }
+    .skills-list span { background:#1DB954; color:#fff; padding:8px 15px; border-radius:5px; font-weight:600; }
+
+    /* Contact */
+    .contact-form { max-width:600px; margin:20px auto 0; display:flex; flex-direction:column; gap:15px; }
+    .contact-form input, .contact-form textarea { padding:12px; border-radius:5px; border:1px solid #ccc; font-size:1rem; transition:0.3s; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color:#1DB954; box-shadow:0 0 8px rgba(29,185,84,0.4); outline:none; }
+    .contact-form button { background:#1DB954; color:#fff; padding:12px 20px; border:none; border-radius:5px; font-weight:600; cursor:pointer; transition:0.3s; }
+    .contact-form button:hover { background:#17a34a; }
+    .contact-info { text-align:center; margin-top:20px; font-weight:600; }
+
+    /* Footer */
+    footer { background:#0d1117; color:#fff; text-align:center; padding:25px 20px; margin-top:50px; }
+    footer a { color:#1DB954; font-weight:600; transition:0.3s; }
+    footer a:hover { color:#17a34a; }
+
+    /* Animations */
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+
+    /* Responsive */
+    @media(max-width:768px){ header { padding:15px 20px; } .hero h1 { font-size:2.2rem; } section { padding:80px 20px 40px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">Sobha Das</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Hi, I'm Sobha Das</h1>
+    <p>Frontend Web Developer specializing in building responsive and professional web applications using HTML, CSS, and JavaScript.</p>
+    <a href="#contact">Hire Me</a>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>I am a passionate Frontend Web Developer with experience building responsive, user-friendly websites. I enjoy turning ideas into functional and visually appealing web applications, with a focus on clean code, performance, and modern design.</p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="container projects-grid">
+      <!-- Gym Website -->
+      <div class="project-card">
+        <h3>Gym Website</h3>
+        <p>A modern, responsive gym website designed to showcase services, trainers, and schedules with interactive UI elements.</p>
+        <p><strong>Tech Stack:</strong> HTML, CSS, JavaScript</p>
+        <div class="project-buttons">
+          <a href="https://sobha-das-14.github.io/gym-website-demo/" target="_blank">Live Demo</a>
+          <a href="https://github.com/sobha-das-14/gym-website-demo" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <!-- Local Cafe -->
+      <div class="project-card">
+        <h3>Local Cafe Website</h3>
+        <p>A clean and minimal cafe website to showcase menu, services, and location for a local cafe business.</p>
+        <p><strong>Tech Stack:</strong> HTML, CSS, JavaScript</p>
+        <div class="project-buttons">
+          <a href="https://sobha-das-14.github.io/local-cafe-demo/" target="_blank">Live Demo</a>
+          <a href="https://github.com/sobha-das-14/local-cafe-demo" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <!-- Local Shop -->
+      <div class="project-card">
+        <h3>Local Shop Website</h3>
+        <p>A responsive local shop website built to showcase products, pricing, and contact information for a small business.</p>
+        <p><strong>Tech Stack:</strong> HTML, CSS, JavaScript</p>
+        <div class="project-buttons">
+          <a href="https://sobha-das-14.github.io/local-shop-website-demo/" target="_blank">Live Demo</a>
+          <a href="https://github.com/sobha-das-14/local-shop-website-demo" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>Responsive Design</span>
+      <span>Git & GitHub</span>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="contact-info">Email: <a href="mailto:sobha8052@gmail.com">sobha8052@gmail.com</a></div>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Email: <a href="mailto:sobha8052@gmail.com">sobha8052@gmail.com</a> | LinkedIn: <a href="https://www.linkedin.com/in/sobha-das-a650b8370" target="_blank">Sobha Das</a></p>
+    <p>© 2026 Sobha Das. All rights reserved.</p>
+  </footer>
+
+  <!-- JS for scroll animations -->
+  <script>
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
